@@ -80,14 +80,6 @@ const CC_GALLERY = [
     layout: "side",
   },
   {
-    project: "Flow Academy · Tennessee",
-    room: "Early childhood classroom",
-    scope: "Learning centers stocked with materials, warm wood shelving, and a clear layout",
-    before: "/assets/photos/flow-classroom-before.jpg",
-    after: "/assets/photos/flow-classroom-after.jpg",
-    layout: "side",
-  },
-  {
     project: "Anderson Mill",
     room: "Outdoor side yard",
     scope: "Bare dirt path turned into a clean gravel walkway with stepping stones",
