@@ -99,7 +99,8 @@ section { padding: 4.5rem 0; }
 }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 72px; }
 .brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; }
-.brand img { width: 40px; height: 40px; }
+.brand img { width: auto; height: 48px; border-radius: 6px; }
+.brand img.brand-logo-lg { height: 120px; border-radius: 10px; }
 .brand-name { font-family: var(--serif); font-weight: 700; font-size: 1.2rem; color: var(--teal-900); line-height: 1; }
 .nav-links { display: none; list-style: none; margin: 0; padding: 0; gap: 1.6rem; align-items: center; }
 .nav-links a { text-decoration: none; font-weight: 700; font-size: .95rem; color: var(--ink-soft); }

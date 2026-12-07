@@ -10,6 +10,8 @@
  *   1. is added as a new row on the "Leads" tab (columns follow SOP CC-SOP-001, section 4)
  *   2. sends a notification email to the leads inbox, with Reply-To set to the lead
  *
+ * Spam (see spamReason_) is held on a "Spam" tab instead, with no email sent.
+ *
  * Every booked discovery call (Google Calendar appointment schedule):
  *   syncBookings() runs every 15 minutes (installed by setup()). If the person who booked
  *   is already a lead, their row moves to stage 04; otherwise a new row is added.
@@ -28,11 +30,19 @@ const HEADERS = [
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
-  if (p.website) return json_({ ok: true }); // honeypot field filled = bot
 
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
+    // Spam never reaches the inbox or the Leads tab. It goes to the "Spam" tab with the
+    // reason, so a real lead caught by mistake can still be found and moved over.
+    // The visitor always sees "thank you", so bots learn nothing.
+    const reason = spamReason_(p);
+    if (reason) {
+      logSpam_(p, reason);
+      return json_({ ok: true });
+    }
+
     const sheet = getSheet_();
     const now = new Date();
     const followUp = new Date(now.getTime() + 24 * 60 * 60 * 1000);
@@ -66,6 +76,62 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+/* ---------- Spam protection ----------
+   Layered and invisible to real visitors:
+   1. Hidden trap fields that people never see (bots fill them).
+   2. A check value the website adds with JavaScript. Bots that post straight to this
+      script, without loading the page, don't have it.
+   3. Minimum time on the form. People take longer than a few seconds.
+   4. Content checks: several links, links in the name, common spam phrases, missing
+      or invalid email.
+   5. Rate limits: the same email address, and the form as a whole, per hour. */
+const MIN_FORM_MS = 3000;          // faster than this = bot
+const MAX_PER_EMAIL_PER_HOUR = 3;
+const MAX_TOTAL_PER_HOUR = 25;     // protects the inbox and the daily email quota
+const SPAM_SHEET_NAME = 'Spam';
+const SPAM_WORDS = /\b(seo|backlinks?|guest post|crypto|bitcoin|forex|casino|betting|viagra|cialis|porn|escort|loan offer|rank (your|on)|first page of google|google ranking|web ?traffic|web design services|app development services|virtual assistant services|whatsapp me|telegram)\b/i;
+
+function spamReason_(p) {
+  if (p.website || p.zq_check) return 'Hidden trap field filled';
+  if (!p.cc_t || !p.cc_k) return 'Sent without loading the website form';
+  if (p.cc_k !== 'cc1.' + (Number(p.cc_t) ^ 0x2b6d1f).toString(36)) return 'Invalid form check value';
+  if (Number(p.cc_ms) < MIN_FORM_MS) return 'Submitted too fast (' + p.cc_ms + ' ms)';
+  if (!String(p.name || '').trim() || !isEmail_(p.email)) return 'Missing name or invalid email';
+
+  const urls = /(https?:\/\/|www\.|\[url|<a\s)/gi;
+  if (urls.test(String(p.name) + ' ' + String(p.organization || ''))) return 'Link in name or organization';
+  const msg = String(p.message || '');
+  if ((msg.match(urls) || []).length > 1) return 'Several links in message';
+  if (SPAM_WORDS.test(msg + ' ' + (p.organization || ''))) return 'Common spam phrase';
+  if (/[\u0400-\u04FF\u4E00-\u9FFF]/.test(msg) && !/[a-z]{3}/i.test(msg)) return 'Message only in Cyrillic or Chinese script';
+
+  const cache = CacheService.getScriptCache();
+  const emailKey = 'em_' + String(p.email).toLowerCase().slice(0, 200);
+  const perEmail = Number(cache.get(emailKey) || 0) + 1;
+  cache.put(emailKey, String(perEmail), 3600);
+  if (perEmail > MAX_PER_EMAIL_PER_HOUR) return 'Same email more than ' + MAX_PER_EMAIL_PER_HOUR + ' times in an hour';
+  const hourKey = 'all_' + Utilities.formatDate(new Date(), 'UTC', 'yyyyMMddHH');
+  const total = Number(cache.get(hourKey) || 0) + 1;
+  cache.put(hourKey, String(total), 3700);
+  if (total > MAX_TOTAL_PER_HOUR) return 'Form rate limit reached (' + MAX_TOTAL_PER_HOUR + ' per hour)';
+  return '';
+}
+
+function logSpam_(p, reason) {
+  const ss = SpreadsheetApp.getActive();
+  let sh = ss.getSheetByName(SPAM_SHEET_NAME);
+  if (!sh) {
+    sh = ss.insertSheet(SPAM_SHEET_NAME);
+    sh.appendRow(['Date', 'Why it was held', 'Name', 'Email', 'Phone', 'Organization', 'Message', 'Page']);
+    sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, 8).setFontWeight('bold');
+  }
+  // Keep the tab small: only the newest 2,000 rows.
+  if (sh.getLastRow() > 2000) sh.deleteRows(2, sh.getLastRow() - 2000);
+  sh.appendRow([new Date(), reason, clean_(p.name), clean_(p.email), clean_(p.phone),
+    clean_(p.organization), clean_(p.message).slice(0, 1000), clean_(p.page)]);
 }
 
 function doGet() {
