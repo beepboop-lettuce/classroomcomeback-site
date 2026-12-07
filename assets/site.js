@@ -80,22 +80,6 @@ const CC_GALLERY = [
     layout: "side",
   },
   {
-    project: "Atom Development Center · Louisiana",
-    room: "Main classroom",
-    scope: "Clutter cleared and the room re-zoned into open learning centers with clear walkways",
-    before: "/assets/photos/atom-classroom-before.jpg",
-    after: "/assets/photos/atom-classroom-after.jpg",
-    layout: "side",
-  },
-  {
-    project: "Atom Development Center · Louisiana",
-    room: "Teacher and materials station",
-    scope: "Fresh paint on a crowded corner, with supplies sorted into a tidy station",
-    before: "/assets/photos/atom-corner-before.jpg",
-    after: "/assets/photos/atom-corner-after.jpg",
-    layout: "side",
-  },
-  {
     project: "Flow Academy · Tennessee",
     room: "Early childhood classroom",
     scope: "Learning centers stocked with materials, warm wood shelving, and a clear layout",
