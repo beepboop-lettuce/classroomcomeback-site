@@ -73,14 +73,6 @@ const CC_GALLERY = [
   },
   {
     project: "Palm Valley",
-    room: "Family welcome area",
-    scope: "A cluttered tile entry reworked into a calm, welcoming place for families to sit",
-    before: "/assets/photos/pv-welcome-before.jpg",
-    after: "/assets/photos/pv-welcome-after.jpg",
-    layout: "side",
-  },
-  {
-    project: "Palm Valley",
     room: "The second comeback",
     scope: "Years later, the building needed a full reset. We cleared it out and set up the learning spaces again",
     before: "/assets/photos/pv2-classroom-before.jpg",
