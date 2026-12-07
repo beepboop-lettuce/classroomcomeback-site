@@ -44,6 +44,13 @@ const CC_GALLERY = [
   },
   {
     project: "Palm Valley",
+    room: "Front office to toddler room",
+    scope: "A crowded office cleared out, re-floored and repainted so the space could serve children",
+    before: "/assets/photos/pv-office-before.jpg",
+    after: "/assets/photos/pv-office-after.jpg",
+  },
+  {
+    project: "Palm Valley",
     room: "Infant room",
     scope: "New flooring, brighter walls, and a calm infant setup",
     before: "/assets/photos/pv-infant-room-before.jpg",
@@ -58,10 +65,34 @@ const CC_GALLERY = [
   },
   {
     project: "Palm Valley",
+    room: "Nursery",
+    scope: "Bare floors and tired paint turned into a bright nursery with warm wood furniture and a soft play area",
+    before: "/assets/photos/pv-nursery-before.jpg",
+    after: "/assets/photos/pv-nursery-after.jpg",
+    layout: "side",
+  },
+  {
+    project: "Palm Valley",
     room: "The second comeback",
     scope: "Years later, the building needed a full reset. We cleared it out and set up the learning spaces again",
     before: "/assets/photos/pv2-classroom-before.jpg",
     after: "/assets/photos/pv2-classroom-after.jpg",
+    layout: "side",
+  },
+  {
+    project: "Atom Development Center · Louisiana",
+    room: "Main classroom",
+    scope: "Clutter cleared and the room re-zoned into open learning centers with clear walkways",
+    before: "/assets/photos/atom-classroom-before.jpg",
+    after: "/assets/photos/atom-classroom-after.jpg",
+    layout: "side",
+  },
+  {
+    project: "Atom Development Center · Louisiana",
+    room: "Teacher and materials station",
+    scope: "Fresh paint on a crowded corner, with supplies sorted into a tidy station",
+    before: "/assets/photos/atom-corner-before.jpg",
+    after: "/assets/photos/atom-corner-after.jpg",
     layout: "side",
   },
   {
@@ -103,6 +134,19 @@ function setupLeadForm(form) {
   const frame = document.querySelector('iframe[name="cc-submit-frame"]');
   let sending = false;
   let watchdog;
+
+  // Spam check fields, added by JS so bots that post straight to the endpoint
+  // (without running the page) are caught by the lead tracker script.
+  const loadedAt = Date.now();
+  const addHidden = (name) => {
+    const el = document.createElement("input");
+    el.type = "hidden"; el.name = name; form.appendChild(el); return el;
+  };
+  const tsField = addHidden("cc_t");
+  const keyField = addHidden("cc_k");
+  const msField = addHidden("cc_ms");
+  tsField.value = String(loadedAt);
+  keyField.value = "cc1." + (loadedAt ^ 0x2b6d1f).toString(36);
 
   const show = (box, kind, html) => {
     box.className = `form-status show ${kind}`;
@@ -166,12 +210,13 @@ function setupLeadForm(form) {
     }
     form.elements.namedItem("page").value = location.pathname;
     form.elements.namedItem("submittedAt").value = new Date().toISOString();
+    msField.value = String(Date.now() - loadedAt);
 
     // No endpoint configured: hand off to the visitor's email app.
     if (!CC_CONFIG.LEADS_ENDPOINT) {
       e.preventDefault();
       const lines = [];
-      for (const [k, v] of new FormData(form).entries()) if (v && k !== "zq_check") lines.push(`${k}: ${v}`);
+      for (const [k, v] of new FormData(form).entries()) if (v && !["zq_check", "cc_t", "cc_k", "cc_ms"].includes(k)) lines.push(`${k}: ${v}`);
       const subject = encodeURIComponent(`New inquiry: ${form.elements.namedItem("name").value || "Website lead"}`);
       location.href = `mailto:${CC_CONFIG.LEADS_EMAIL}?subject=${subject}&body=${encodeURIComponent(lines.join("\n"))}`;
       show(statusBox, "ok", "Your email app should open with your details filled in. Just press send." + nextStep());

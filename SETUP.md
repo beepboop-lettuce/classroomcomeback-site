@@ -11,7 +11,7 @@ Custom-coded static site (HTML, CSS, a little JavaScript). No builder, no framew
 | `404.html` | Not-found page |
 | `assets/styles.css` | All styling. Brand colors are the tokens at the top of the file |
 | `assets/site.js` | Behavior. **Two settings at the top:** `LEADS_ENDPOINT` and `BOOKING_URL` |
-| `assets/logo-placeholder.svg`, `favicon.svg` | Placeholder logo until the real files arrive |
+| `assets/logo.jpg`, `favicon.ico`, `apple-touch-icon.png` | Logo and browser icons, cut from the Classroom Comeback logo file |
 | `lead-tracker/Code.gs` | Google Apps Script that logs every inquiry to a Google Sheet and emails the leads inbox |
 | `CNAME` | Tells GitHub Pages to serve the site at classroomcomeback.com |
 
@@ -65,13 +65,23 @@ Every inquiry goes to the leads email **and** into a Google Sheet that follows S
 
 Until step 7 is done, the form still works: it opens the visitor's email app addressed to the leads inbox with their answers filled in. So no lead is lost if the site goes live first.
 
-The form has a hidden spam trap, and the script blocks spreadsheet formula injection.
+The script blocks spreadsheet formula injection and holds spam (see below).
+
+### Spam protection (added 2026-12-07)
+Invisible to real visitors: hidden trap fields, a check value the website adds with JavaScript (bots that post straight to the script don't have it), a minimum time on the form, link and spam-phrase checks, and hourly rate limits. Held submissions go to a **Spam** tab in the lead tracker with the reason, and send no email. Glance at that tab now and then; if a real lead lands there, copy it to Leads.
+
+**After any change to `Code.gs`, update the live script (5 minutes):**
+1. Open the lead tracker Sheet → **Extensions → Apps Script**.
+2. Select all the code, delete it, paste in the new `lead-tracker/Code.gs`, click **Save**.
+3. **Deploy → Manage deployments** → pencil icon on the existing web app → Version: **New version** → **Deploy**. The /exec URL stays the same, so the website needs no change.
+
+If spam still gets through, the next layer is Cloudflare Turnstile (free, needs a Cloudflare account and two keys). Claude can wire it in.
 
 ### 8. Add the booking link
 Create a discovery-call scheduler (Calendly free plan, or a Google Calendar appointment schedule) and send the link. It goes in `BOOKING_URL` in `assets/site.js`, and every "Book a call" button starts using it. Until then those buttons scroll to the inquiry form.
 
 ### 9. Swap in the real assets
-- **Logo:** send SVG or high-resolution PNG files. They replace `assets/logo-placeholder.svg` and `favicon.svg`.
+- **Logo:** in place (from the 500px logo PNG). A larger or vector version would look sharper on big screens.
 - **Before/after photos:** pairs taken from the same angle work best for the slider, landscape, at least 1600px wide. Name them like `project1-before.jpg` / `project1-after.jpg`, plus a project name, location, and one-line scope for each.
 - **Testimonials:** the exact quote, name, role, and school, plus the client's written OK to publish (an email is fine).
 - **Social share image:** once the logo is in, Claude adds a 1200×630 preview image so links look good when shared.
