@@ -132,8 +132,8 @@ function setupLeadForm(form) {
 
   const nextStep = () =>
     CC_CONFIG.BOOKING_URL
-      ? ` Your next step: <a href="${CC_CONFIG.BOOKING_URL}" target="_blank" rel="noopener">book your discovery call</a>.`
-      : " We'll reach out within two business days to schedule your discovery call.";
+      ? ` Your next step: <a href="${CC_CONFIG.BOOKING_URL}" target="_blank" rel="noopener">book your free call</a>.`
+      : " We'll reach out within two business days to schedule your free call.";
 
   const labelFor = (el) => {
     const l = form.querySelector(`label[for="${el.id}"]`);

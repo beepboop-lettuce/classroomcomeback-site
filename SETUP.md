@@ -6,7 +6,7 @@ Custom-coded static site (HTML, CSS, a little JavaScript). No builder, no framew
 
 | File | What it is |
 |---|---|
-| `index.html` | Home page: hero, mission, services, who we serve, process, before/after carousel, testimonials, pricing, vision teaser, inquiry form |
+| `index.html` | Home page: hero, before/after gallery, who we help, founders, services, child development, process, pricing, vision teaser, inquiry form |
 | `vision.html` | Military-connected children vision page (independent vision, with non-affiliation disclaimer) |
 | `404.html` | Not-found page |
 | `assets/styles.css` | All styling. Brand colors are the tokens at the top of the file |
