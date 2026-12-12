@@ -417,3 +417,79 @@ footer a:hover { color: var(--sun); text-decoration: underline; }
 .side-by-side .label.l { left: 1rem; }
 .side-by-side .label.r { right: 1rem; background: var(--orange); color: var(--white); }
 @media (min-width: 900px) { .side-by-side { max-width: 44rem; margin: 0 auto; } }
+
+/* =========================================================
+   2026-12 homepage revision
+   ========================================================= */
+/* Hero: text on solid teal, photo beside it (no overlay). Mobile: text first, photo below. */
+.hero.hero-split { min-height: 0; display: block; padding: 3.5rem 0 3rem; background: radial-gradient(120% 90% at 85% 10%, var(--teal-500) 0%, var(--teal-700) 38%, var(--teal-900) 100%); }
+.hero.hero-split::after { content: none; }
+.hero-split .eyebrow { color: var(--sun); }
+.hero-split .wrap { display: grid; gap: 2.2rem; align-items: center; }
+.hero-split .wrap > div { max-width: 38rem; }
+.hero-split h1 { font-size: clamp(2.3rem, 7.5vw, 4.1rem); }
+.hero-split .tagline { margin-bottom: 1.8rem; }
+.hero-actions { align-items: center; }
+.hero-link { color: var(--white); font-weight: 800; text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 2px; padding: .6rem .2rem; }
+.hero-link:hover { color: var(--sun); }
+.hero-trust a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.hero-trust a:hover { color: var(--sun); }
+.hero-media { margin: 0; border-radius: var(--radius); overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6); aspect-ratio: 4 / 3; background: var(--teal-700); }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 60em) {
+  .hero.hero-split { padding: 5rem 0 5.5rem; }
+  .hero-split .wrap { grid-template-columns: 1.05fr .95fr; gap: 3.5rem; }
+  .hero-media { aspect-ratio: 5 / 6; max-height: 600px; }
+}
+
+/* Shared small pieces */
+.text-link { color: var(--teal-700); font-weight: 800; text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 2px; }
+.text-link:hover { color: var(--orange-deep); }
+.text-link::after { content: " →"; }
+.section-link { margin: 2rem 0 0; }
+.instruction { font-weight: 700; color: var(--teal-700); font-size: .98rem; margin-top: .4rem; }
+
+/* Buyer paths */
+.audience h3 { font-size: 1.3rem; margin-bottom: .9rem; }
+.audience-action { margin-top: auto; padding-top: 1rem; }
+
+/* Founders (text-only) */
+.founders { background: var(--white); padding-top: 0; }
+.founders .lede { color: var(--ink); }
+
+/* Services: anchor targets clear the sticky header */
+#launch, #transform, #partner, #child-development { scroll-margin-top: 12px; } /* adds to html scroll-padding-top */
+.service-card { padding-top: 2rem; }
+
+/* Child development */
+.child-dev { background: var(--mint); }
+.story p { font-size: 1.15rem; color: var(--ink); }
+.dev-grid { display: grid; gap: 1.2rem; margin: 2.5rem auto; max-width: 72rem; }
+.dev-card { background: var(--white); border-radius: var(--radius); padding: 1.7rem 1.5rem; border-top: 6px solid var(--orange); box-shadow: var(--shadow); }
+.dev-card:nth-child(2) { border-top-color: var(--blue); }
+.dev-card:nth-child(3) { border-top-color: var(--teal-500); }
+.dev-card h3 { font-size: 1.25rem; color: var(--teal-900); margin-bottom: .6rem; }
+.dev-card p { color: var(--ink-soft); font-size: 1rem; }
+.closing-line { font-family: var(--serif); font-style: italic; font-size: 1.25rem; line-height: 1.5; color: var(--teal-900); }
+.research { margin-top: 2rem; border-top: 1px solid var(--rule); padding-top: 1.2rem; font-size: .95rem; color: var(--ink-soft); }
+.research summary { cursor: pointer; font-weight: 800; color: var(--teal-900); }
+.research summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+.research ul { margin: 1rem 0 0; padding-left: 1.2rem; }
+.research li { margin-bottom: .8rem; }
+.research a { color: var(--teal-700); font-weight: 700; }
+@media (min-width: 60em) { .dev-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* Process: three steps */
+.steps-3 h3 { font-family: var(--serif); font-weight: 700; font-size: 1.2rem; }
+@media (min-width: 40em) and (max-width: 59.99em) { .steps-3 { grid-template-columns: 1fr; } }
+
+/* Pricing: no tier numbers, description paragraph */
+.price h3 { margin-top: 0; }
+.price p { margin-bottom: 1.5rem; }
+.price.custom .amount { font-size: 1.9rem; }
+
+/* Contact: single column */
+.contact-alt { color: var(--ink-soft); margin-bottom: .4rem; }
+.contact-alt a { color: var(--teal-700); font-weight: 800; word-break: break-word; }
+.contact-form-wrap { max-width: 46rem; margin: 0 auto; }
+.price .btn { padding: .85rem 1.1rem; font-size: .92rem; text-align: center; }
