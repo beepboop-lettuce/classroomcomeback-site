@@ -493,3 +493,4 @@ footer a:hover { color: var(--sun); text-decoration: underline; }
 .contact-alt a { color: var(--teal-700); font-weight: 800; word-break: break-word; }
 .contact-form-wrap { max-width: 46rem; margin: 0 auto; }
 .price .btn { padding: .85rem 1.1rem; font-size: .92rem; text-align: center; }
+.hero-media img { object-position: 60% 50%; }
